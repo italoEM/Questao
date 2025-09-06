@@ -1,0 +1,246 @@
+:root {
+    --fundo-escuro: #121212;
+    --card-escuro: #1e1e1e;
+    --borda-escura: #333333;
+    --roxo-principal: #BB86FC;
+    --texto-claro: #F0F0F0;
+    --texto-secundario: #A0A0A0;
+    --verde-correto: #22C55E;
+    --vermelho-incorreto: #EF4444;
+    --roxo-hover: #9c65e0; /* Adicionei uma cor para o hover do botão */
+    --sombra-card: rgba(0, 0, 0, 0.3); /* Adicionei uma sombra sutil para os cards */
+}
+
+.card-questao {
+    background-color: var(--card-escuro);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--borda-escura);
+    transition: box-shadow 0.2s ease;
+}
+
+.card-questao:hover {
+    box-shadow: 0 4px 12px var(--sombra-card);
+}
+
+.meta-questao {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    font-size: 0.9rem;
+    color: var(--texto-secundario);
+    border-bottom: 1px solid var(--borda-escura);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.id-questao {
+    font-weight: bold;
+    color: var(--roxo-principal);
+}
+
+.detalhes-meta {
+    font-size: 0.85rem;
+    color: var(--texto-secundario);
+    margin-bottom: 1rem;
+}
+
+.texto-questao {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--texto-claro);
+    margin-bottom: 1.5rem;
+}
+
+.opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.opcao {
+    display: flex;
+    align-items: flex-start; /* Alinha o texto e o rótulo no topo */
+    gap: 1rem;
+    background-color: var(--fundo-escuro);
+    border: 1px solid var(--borda-escura);
+    padding: 1rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    color: var(--texto-claro);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    position: relative;
+}
+
+.opcao:hover {
+    background-color: #2a2a2a;
+}
+
+/* Estilos de feedback */
+.opcao.selecionada {
+    border-color: var(--roxo-principal);
+    background-color: rgba(187, 134, 252, 0.1);
+}
+
+.opcao.correta {
+    border-color: var(--verde-correto);
+    background-color: rgba(34, 197, 94, 0.15);
+}
+.opcao.correta .rotulo-opcao {
+    color: var(--verde-correto);
+}
+
+.opcao.incorreta {
+    border-color: var(--vermelho-incorreto);
+    background-color: rgba(239, 68, 68, 0.15);
+}
+.opcao.incorreta .rotulo-opcao {
+    color: var(--vermelho-incorreto);
+}
+
+/* Estilo para a opção riscada pela tesoura */
+.opcao.eliminada {
+    opacity: 0.5;
+    pointer-events: none; /* Desabilita o clique para não ser selecionada */
+}
+
+.opcao.eliminada p {
+    text-decoration: line-through;
+}
+
+.rotulo-opcao {
+    font-weight: bold;
+    color: var(--roxo-principal);
+    flex-shrink: 0; /* Impede que o rótulo encolha */
+}
+
+.opcao p {
+    margin: 0; /* Remove margem padrão do parágrafo */
+}
+
+.botao-resposta {
+    background-color: var(--roxo-principal);
+    color: var(--fundo-escuro);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 1rem;
+    width: 100%;
+    transition: background-color 0.2s ease;
+}
+
+.botao-resposta:hover {
+    background-color: var(--roxo-hover);
+}
+
+.feedback {
+    margin-top: 1rem;
+}
+
+.mensagem-correta {
+    color: var(--verde-correto);
+    font-weight: bold;
+}
+
+.mensagem-incorreta {
+    color: var(--vermelho-incorreto);
+    font-weight: bold;
+}
+
+.gabarito-comentado {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: var(--fundo-escuro);
+    border: 1px solid var(--borda-escura);
+    border-left: 4px solid var(--verde-correto);
+    border-radius: 4px;
+}
+
+.gabarito-comentado .titulo-comentado {
+    display: flex;
+    align-items: center; /* Garante alinhamento vertical */
+    gap: 0.5rem;
+    color: var(--roxo-principal);
+    margin-bottom: 0.5rem;
+}
+
+.gabarito-comentado p {
+    color: var(--texto-secundario);
+    margin: 0; /* Remove margem padrão do parágrafo */
+}
+
+/* Ajustes específicos para o ícone da tesoura no gabarito comentado */
+.gabarito-comentado .icone-tesoura {
+    width: 20px; /* Tamanho ajustado para harmonia */
+    height: 20px;
+    color: var(--roxo-principal); /* Cor para combinar com o título */
+}
+
+/* Rodapé da Questão */
+.rodape-questao {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap; /* Permite que os itens quebrem a linha em telas menores */
+    align-items: center;
+    gap: 1.2rem; /* Espaçamento ajustado entre os links */
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--borda-escura);
+    padding-top: 1rem;
+}
+
+.link-rodape {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem; /* Espaçamento ajustado entre o ícone e o texto */
+    color: var(--texto-secundario);
+    text-decoration: none;
+    font-size: 0.85rem; /* Tamanho da fonte um pouco menor */
+    transition: color 0.2s ease;
+}
+
+.link-rodape:hover {
+    color: var(--roxo-principal);
+}
+
+.icone-rodape {
+    width: 16px; /* Tamanho menor para os ícones do rodapé */
+    height: 16px;
+    color: var(--texto-secundario);
+    flex-shrink: 0; /* Impede que o ícone encolha */
+}
+
+.link-rodape:hover .icone-rodape {
+    color: var(--roxo-principal);
+}
+
+/* Estilo para a tesoura de eliminação de alternativa */
+.icone-tesoura-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-left: auto; /* Empurra o botão para a direita da opção */
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+    flex-shrink: 0; /* Impede que o botão da tesoura encolha */
+}
+
+.icone-tesoura-btn:hover {
+    opacity: 1;
+}
+
+.icone-tesoura {
+    width: 100%;
+    height: 100%;
+    color: var(--vermelho-incorreto);
+}

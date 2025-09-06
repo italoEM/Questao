@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questões de Concurso</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="question.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="container">
+            <h1>Questões de Concurso</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="secao-filtros-avancados">
+            <div class="filtro-grid">
+                <div class="item-filtro">
+                    <label for="palavra-chave">Palavra Chave</label>
+                    <input type="text" id="palavra-chave" placeholder="Buscar">
+                </div>
+                <div class="item-filtro">
+                    <label for="disciplina">Disciplina</label>
+                    <select id="disciplina">
+                        <option value="">Todas</option>
+                    </select>
+                </div>
+                <div class="item-filtro">
+                    <label for="assunto">Assunto</label>
+                    <select id="assunto">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+                <div class="item-filtro">
+                    <label for="banca">Banca</label>
+                    <select id="banca">
+                        <option value="">Todas</option>
+                    </select>
+                </div>
+                <div class="item-filtro">
+                    <label for="instituicao">Instituição</label>
+                    <select id="instituicao">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+                <div class="item-filtro">
+                    <label for="ano">Ano</label>
+                    <select id="ano">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+                <div class="item-filtro">
+                    <label for="cargo">Cargo</label>
+                    <select id="cargo">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+                <div class="item-filtro">
+                    <label for="nivel">Nível</label>
+                    <select id="nivel">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+            </div>
+            <div class="acoes-filtro">
+                <button id="salvar-filtros" class="botao-secundario">Salvar Filtros</button>
+                <button id="limpar-filtros" class="botao-secundario">Limpar</button>
+                <button id="filtrar-botao" class="botao-primario">Filtrar</button>
+            </div>
+        </section>
+
+        <section class="secao-resultados">
+            <div class="cabecalho-resultados">
+                <p>Foram encontradas <span id="contador-questoes" class="destaque">0</span> questões.</p>
+            </div>
+            
+            <div id="lista-questoes" class="lista-questoes">
+                </div>
+        </section>
+    </main>
+
+    <script>
+        const questoes = [
+            { id: 'Q35581155', disciplina: 'Relacoes Humanas', assunto: 'Trabalho em equipe', banca: 'FURB', instituicao: 'Prefeitura de Biguaçu', ano: '2025', cargo: 'Recepcionista', texto: 'O ambiente de trabalho no serviço público é influenciado pelos sentimentos e emoções dos servidores. Para que as relações na prefeitura sejam positivas, é importante que exista qualidade no relacionamento entre os colegas. O principal fator que contribui para um bom ambiente de trabalho entre os servidores é:', opcoes: [{ rotulo: 'A', texto: 'A competição constante entre os servidores para melhorar o atendimento ao público.' }, { rotulo: 'B', texto: 'O isolamento de cada pessoa em suas funções específicas.' }, { rotulo: 'C', texto: 'A separação rígida entre vida pessoal e profissional dos servidores.' }, { rotulo: 'D', texto: 'A existência de relacionamentos amigáveis e respeitosos entre os colegas de trabalho.', ehCorreta: true, rationale: 'Relações amigáveis e respeitosas são fundamentais para um ambiente de trabalho colaborativo e saudável. A falta desses elementos pode gerar conflitos e desmotivação.' }, { rotulo: 'E', texto: 'A presença de conflitos que estimulem o crescimento profissional.' }] },
+            { id: 'Q35581154', disciplina: 'Sociologia', assunto: 'O processo de socialização', banca: 'FURB', instituicao: 'Prefeitura de Biguaçu', ano: '2025', cargo: 'Recepcionista', texto: 'O processo de socialização é fundamental na vida de um indivíduo, pois é por meio dele que ele aprende a interagir com os outros e a compreender as normas e valores da sociedade em que vive. No contexto da socialização primária, o agente socializador mais importante é:', opcoes: [{ rotulo: 'A', texto: 'A escola.' }, { rotulo: 'B', texto: 'A família.', ehCorreta: true, rationale: 'A família é considerada o principal agente de socialização primária, pois é nela que o indivíduo tem o primeiro contato com as normas e valores sociais.' }, { rotulo: 'C', texto: 'O grupo de amigos.' }, { rotulo: 'D', texto: 'A igreja.' }, { rotulo: 'E', texto: 'O trabalho.' }] },
+            { id: 'Q35581153', disciplina: 'Direito Administrativo', assunto: 'Princípios da Administração Pública', banca: 'CESPE', instituicao: 'UnB', ano: '2024', cargo: 'Analista Judiciário', texto: 'De acordo com o princípio da legalidade, a Administração Pública só pode fazer o que a lei expressamente autoriza.', opcoes: [{ rotulo: 'A', texto: 'Certo', ehCorreta: true, rationale: 'O princípio da legalidade, no Direito Administrativo, restringe a atuação do agente público ao que a lei determina, ao contrário do Direito Privado, onde tudo o que não é proibido é permitido.' }, { rotulo: 'B', texto: 'Errado' }] },
+            { id: 'Q35581152', disciplina: 'Informática', assunto: 'Sistemas Operacionais', banca: 'FCC', instituicao: 'TRT', ano: '2023', cargo: 'Técnico Administrativo', texto: 'O Microsoft Windows 10 possui uma ferramenta nativa para compactação e descompactação de arquivos. Essa ferramenta é o:', opcoes: [{ rotulo: 'A', texto: 'WinZip' }, { rotulo: 'B', texto: 'WinRAR' }, { rotulo: 'C', texto: '7-Zip' }, { rotulo: 'D', texto: 'Windows Explorer', ehCorreta: true, rationale: 'A partir do Windows XP, o sistema operacional passou a ter um compactador e descompactador nativo. No Windows 10, essa função é realizada pelo Windows Explorer (também conhecido como Gerenciador de Arquivos).' }, { rotulo: 'E', texto: 'Zip-File' }] },
+            { id: 'Q35581151', disciplina: 'Língua Portuguesa', assunto: 'Ortografia e pontuação', banca: 'FGV', instituicao: 'MPE', ano: '2022', cargo: 'Promotor de Justiça', texto: 'Assinale a alternativa em que a palavra destacada está empregada incorretamente.', opcoes: [{ rotulo: 'A', texto: 'É necessário que **haja** mais clareza nas propostas.' }, { rotulo: 'B', texto: 'A **expectativa** de melhoria era grande.' }, { rotulo: 'C', texto: 'O resultado foi **imprecionante**.', ehCorreta: true, rationale: 'A grafia correta da palavra é "impressionante".' }, { rotulo: 'D', texto: 'Ele agiu com muita **discrição**.' }, { rotulo: 'E', texto: 'A **exceção** à regra foi aprovada.' }] }
+        ];
+
+        let questoesFiltradas = [...questoes];
+
+        const listaQuestoes = document.getElementById('lista-questoes');
+        const contadorQuestoesSpan = document.getElementById('contador-questoes');
+        const selectDisciplina = document.getElementById('disciplina');
+        const selectAssunto = document.getElementById('assunto');
+        const selectBanca = document.getElementById('banca');
+        const selectInstituicao = document.getElementById('instituicao');
+        const selectAno = document.getElementById('ano');
+        const selectCargo = document.getElementById('cargo');
+        const selectNivel = document.getElementById('nivel');
+        const inputPalavraChave = document.getElementById('palavra-chave');
+
+        function renderizarQuestoes(questoesParaRenderizar) {
+            listaQuestoes.innerHTML = '';
+            
+            if (questoesParaRenderizar.length === 0) {
+                listaQuestoes.innerHTML = '<p class="mensagem-sem-resultados">Nenhuma questão encontrada para os filtros selecionados.</p>';
+            }
+
+            questoesParaRenderizar.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = 'card-questao';
+                card.dataset.idQuestao = q.id;
+                
+                const meta = document.createElement('div');
+                meta.className = 'meta-questao';
+                meta.innerHTML = `
+                    <span class="id-questao">${q.id}</span>
+                    <span>${q.disciplina} > ${q.assunto}</span>
+                `;
+
+                const detalhes = document.createElement('div');
+                detalhes.className = 'detalhes-meta';
+                detalhes.innerHTML = `
+                    <span>Ano: ${q.ano}</span> | 
+                    <span>Banca: ${q.banca}</span> | 
+                    <span>Órgão: ${q.instituicao} - ${q.cargo}</span>
+                `;
+
+                const textoQuestao = document.createElement('p');
+                textoQuestao.className = 'texto-questao';
+                textoQuestao.textContent = q.texto;
+
+                const opcoesDiv = document.createElement('div');
+                opcoesDiv.className = 'opcoes';
+                opcoesDiv.dataset.idQuestao = q.id;
+
+                q.opcoes.forEach((opt, idx) => {
+                    const opcaoDiv = document.createElement('div');
+                    opcaoDiv.className = 'opcao';
+                    opcaoDiv.dataset.indiceOpcao = idx;
+                    opcaoDiv.innerHTML = `
+                        <span class="rotulo-opcao">${opt.rotulo})</span>
+                        <p>${opt.texto}</p>
+                        <button class="icone-tesoura-btn" onclick="eliminarAlternativa('${q.id}', ${idx}, event)">
+                            <svg class="icone-tesoura" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M21 3.5C21 2.67 20.33 2 19.5 2S18 2.67 18 3.5v1.23c-1.74-.95-3.69-1.55-5.69-1.68L14.7 6.46l-1.42 1.42-2.12-2.12L9.76 7.88 8.34 6.46 9.76 5.04c-.13 2-.73 3.95-1.68 5.69H3.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5h4.54c.95 1.74 1.55 3.69 1.68 5.69L6.46 19.7l1.42 1.42 2.12-2.12 1.41 1.41 1.42-1.42 2.12 2.12 1.41-1.41-2.12-2.12c1.74-.95 3.69-1.55 5.69-1.68v1.23c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-1c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5v-1c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5V6.5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1.27c-2.31.5-4.47 1.69-6 3.44-.76-1.53-1.2-3.23-1.2-5.06h-1c0 1.83-.44 3.53-1.2 5.06-1.53-1.75-3.69-2.94-6-3.44V5.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v.77c2.31.5 4.47 1.69 6 3.44.76-1.53 1.2-3.23 1.2-5.06z"/>
+                            </svg>
+                        </button>
+                    `;
+                    
+                    if (opt.ehCorreta) {
+                      opcaoDiv.dataset.ehCorreta = 'true';
+                    } else {
+                      opcaoDiv.dataset.ehCorreta = 'false';
+                    }
+
+                    opcaoDiv.onclick = (e) => {
+                        // Impedir seleção se o clique for no ícone de tesoura
+                        if (e.target.closest('.icone-tesoura-btn')) return;
+                        selecionarOpcao(opcaoDiv, q.id);
+                    };
+                    opcoesDiv.appendChild(opcaoDiv);
+                });
+
+                const respostaBotao = document.createElement('button');
+                respostaBotao.className = 'botao-resposta';
+                respostaBotao.textContent = 'Responder';
+                respostaBotao.dataset.idQuestao = q.id;
+                respostaBotao.onclick = () => verificarResposta(q.id);
+
+                const feedbackDiv = document.createElement('div');
+                feedbackDiv.className = 'feedback';
+                feedbackDiv.id = `feedback-${q.id}`;
+
+                const rodapeQuestao = document.createElement('div');
+                rodapeQuestao.className = 'rodape-questao';
+                rodapeQuestao.innerHTML = `
+                    <a href="#" class="link-rodape" data-tooltip="Gabarito Comentado" onclick="mostrarGabarito('${q.id}', event)">
+                        <svg class="icone-rodape" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3L1 12h3v8h6v-6h4v6h6v-8h3L12 3zm1 14h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                        Gabarito Comentado
+                    </a>
+                    <a href="#" class="link-rodape" data-tooltip="Aulas">
+                        <svg class="icone-rodape" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+                        </svg>
+                        Aulas
+                    </a>
+                    <a href="#" class="link-rodape" data-tooltip="Comentários">
+                        <svg class="icone-rodape" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 14H6v-2h2v2zm0-3H6V9h2v2zm0-3H6V6h2v2zm5 6h-2v-2h2v2zm0-3h-2V9h2v2zm0-3h-2V6h2v2zm5 6h-2v-2h2v2zm0-3h-2V9h2v2zm0-3h-2V6h2v2z"/>
+                        </svg>
+                        Comentários
+                    </a>
+                    <a href="#" class="link-rodape" data-tooltip="Estatísticas">
+                        <svg class="icone-rodape" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 11V5h-2v6h-3v4h2v5h2v-5h3V9h-3zm-6 0H4v8h6v-8zm11-7H3V2h18v2z"/>
+                        </svg>
+                        Estatísticas
+                    </a>
+                    <a href="#" class="link-rodape" data-tooltip="Cadernos">
+                        <svg class="icone-rodape" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM5 19V5h7v14H5zm14 0h-7v-4h-2v4H5v-4H3V5h2v4h2V5h4v4h2V5h4v4h-2v4h2v-4h2v14z"/>
+                        </svg>
+                        Cadernos
+                    </a>
+                    <a href="#" class="link-rodape" data-tooltip="Criar anotações">
+                        <svg class="icone-rodape" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.43 12.98c.11-.69.05-1.4-.15-2.05L22 8.45l-1.45-1.45-2.8 1.15c-.65-.2-1.36-.26-2.05-.15-1.03.17-1.92.78-2.5 1.5L9.63 7.5c-.32-.46-.66-.88-1.04-1.26l-1.45 1.45 1.15 2.8c-.2.65-.26 1.36-.15 2.05.17 1.03.78 1.92 1.5 2.5l2.8 1.15c.65.2 1.36.26 2.05.15 1.03-.17 1.92-.78 2.5-1.5l2.12 2.12c.46.32.88.66 1.26 1.04l1.45-1.45-1.15-2.8c.2-.65.26-1.36.15-2.05z"/>
+                        </svg>
+                        Criar anotações
+                    </a>
+                    <a href="#" class="link-rodape" data-tooltip="Notificar Erro">
+                        <svg class="icone-rodape" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 18c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-4-9V4h-2v5H5.45c-.53 0-1.03.22-1.38.62L2 11.23v5.27h3v-2c0-.55.45-1 1-1h12c.55 0 1 .45 1 1v2h3v-5.27l-2.07-2.07c-.35-.4-.85-.62-1.38-.62H12zm0-5h2v4h-2V4z"/>
+                        </svg>
+                        Notificar Erro
+                    </a>
+                `;
+
+                card.appendChild(meta);
+                card.appendChild(detalhes);
+                card.appendChild(textoQuestao);
+                card.appendChild(opcoesDiv);
+                card.appendChild(respostaBotao);
+                card.appendChild(feedbackDiv);
+                card.appendChild(rodapeQuestao);
+
+                listaQuestoes.appendChild(card);
+            });
+
+            contadorQuestoesSpan.textContent = questoesParaRenderizar.length;
+        }
+
+        function selecionarOpcao(opcaoDiv, idQuestao) {
+            const opcoes = document.querySelectorAll(`[data-id-questao="${idQuestao}"] .opcao`);
+            opcoes.forEach(opt => opt.classList.remove('selecionada'));
+            opcaoDiv.classList.add('selecionada');
+        }
+
+        function verificarResposta(idQuestao) {
+            const questao = questoes.find(q => q.id === idQuestao);
+            const opcaoSelecionada = document.querySelector(`[data-id-questao="${idQuestao}"] .opcao.selecionada`);
+            const botaoResposta = document.querySelector(`.botao-resposta[data-id-questao="${idQuestao}"]`);
+
+            if (!opcaoSelecionada) {
+                alert("Por favor, selecione uma opção.");
+                return;
+            }
+
+            const isCorreta = opcaoSelecionada.dataset.ehCorreta === 'true';
+
+            document.querySelectorAll(`[data-id-questao="${idQuestao}"] .opcao`).forEach(opt => {
+                const ehCorreta = opt.dataset.ehCorreta === 'true';
+                if (ehCorreta) {
+                    opt.classList.add('correta');
+                } else if (opt.classList.contains('selecionada')) {
+                    opt.classList.add('incorreta');
+                }
+            });
+
+            // Chama a função para mostrar o gabarito
+            mostrarGabarito(idQuestao);
+
+            botaoResposta.style.display = 'none';
+        }
+
+        function mostrarGabarito(idQuestao, event) {
+            if (event) {
+                event.preventDefault(); // Impede o link de navegar
+            }
+
+            const questao = questoes.find(q => q.id === idQuestao);
+            const feedbackDiv = document.getElementById(`feedback-${idQuestao}`);
+            const rationale = questao.opcoes.find(opt => opt.ehCorreta).rationale;
+
+            feedbackDiv.innerHTML = `
+                <div class="gabarito-comentado">
+                    <h3 class="titulo-comentado">
+                        <svg class="icone-tesoura" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 3.5C21 2.67 20.33 2 19.5 2S18 2.67 18 3.5v1.23c-1.74-.95-3.69-1.55-5.69-1.68L14.7 6.46l-1.42 1.42-2.12-2.12L9.76 7.88 8.34 6.46 9.76 5.04c-.13 2-.73 3.95-1.68 5.69H3.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5h4.54c.95 1.74 1.55 3.69 1.68 5.69L6.46 19.7l1.42 1.42 2.12-2.12 1.41 1.41 1.42-1.42 2.12 2.12 1.41-1.41-2.12-2.12c1.74-.95 3.69-1.55 5.69-1.68v1.23c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-1c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5v-1c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5V6.5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1.27c-2.31.5-4.47 1.69-6 3.44-.76-1.53-1.2-3.23-1.2-5.06h-1c0 1.83-.44 3.53-1.2 5.06-1.53-1.75-3.69-2.94-6-3.44V5.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v.77c2.31.5 4.47 1.69 6 3.44.76-1.53 1.2-3.23 1.2-5.06z"/>
+                            </svg>
+                        Gabarito Comentado
+                    </h3>
+                    <p>${rationale}</p>
+                </div>
+            `;
+        }
+
+        function eliminarAlternativa(idQuestao, indiceOpcao, event) {
+            event.stopPropagation(); // Evita que o clique na tesoura selecione a opção
+            const opcao = document.querySelector(`[data-id-questao="${idQuestao}"] .opcao[data-indice-opcao="${indiceOpcao}"]`);
+            if (opcao) {
+                opcao.classList.toggle('eliminada');
+            }
+        }
+
+        function filtrarQuestoes() {
+            const palavraChave = document.getElementById('palavra-chave').value.toLowerCase();
+            const disciplina = document.getElementById('disciplina').value;
+            const assunto = document.getElementById('assunto').value;
+            const banca = document.getElementById('banca').value;
+            const instituicao = document.getElementById('instituicao').value;
+            const ano = document.getElementById('ano').value;
+            const cargo = document.getElementById('cargo').value;
+            const nivel = document.getElementById('nivel').value;
+
+            questoesFiltradas = questoes.filter(q => {
+                const correspondePalavraChave = !palavraChave || 
+                    q.texto.toLowerCase().includes(palavraChave) ||
+                    q.assunto.toLowerCase().includes(palavraChave) ||
+                    q.disciplina.toLowerCase().includes(palavraChave);
+                
+                const correspondeFiltros = 
+                    (!disciplina || q.disciplina === disciplina) &&
+                    (!assunto || q.assunto === assunto) &&
+                    (!banca || q.banca === banca) &&
+                    (!instituicao || q.instituicao === instituicao) &&
+                    (!ano || q.ano === ano) &&
+                    (!cargo || q.cargo === cargo) &&
+                    (!nivel || q.nivel === nivel);
+                
+                return correspondePalavraChave && correspondeFiltros;
+            });
+
+            renderizarQuestoes(questoesFiltradas);
+        }
+
+        function popularFiltros() {
+            const disciplinas = new Set();
+            const assuntos = new Set();
+            const bancas = new Set();
+            const instituicoes = new Set();
+            const anos = new Set();
+            const cargos = new Set();
+            const niveis = new Set();
+
+            questoes.forEach(q => {
+                disciplinas.add(q.disciplina);
+                assuntos.add(q.assunto);
+                bancas.add(q.banca);
+                instituicoes.add(q.instituicao);
+                anos.add(q.ano);
+                cargos.add(q.cargo);
+                niveis.add(q.nivel);
+            });
+
+            const adicionarOpcoes = (select, valores) => {
+                valores.forEach(valor => {
+                    const opt = document.createElement('option');
+                    opt.value = valor;
+                    opt.textContent = valor;
+                    select.appendChild(opt);
+                });
+            };
+
+            adicionarOpcoes(selectDisciplina, [...disciplinas].sort());
+            adicionarOpcoes(selectAssunto, [...assuntos].sort());
+            adicionarOpcoes(selectBanca, [...bancas].sort());
+            adicionarOpcoes(selectInstituicao, [...instituicoes].sort());
+            adicionarOpcoes(selectAno, [...anos].sort().reverse());
+            adicionarOpcoes(selectCargo, [...cargos].sort());
+            adicionarOpcoes(selectNivel, [...niveis].sort());
+        }
+
+        document.getElementById('filtrar-botao').addEventListener('click', filtrarQuestoes);
+        document.getElementById('limpar-filtros').addEventListener('click', () => {
+            document.getElementById('palavra-chave').value = '';
+            document.getElementById('disciplina').value = '';
+            document.getElementById('assunto').value = '';
+            document.getElementById('banca').value = '';
+            document.getElementById('instituicao').value = '';
+            document.getElementById('ano').value = '';
+            document.getElementById('cargo').value = '';
+            document.getElementById('nivel').value = '';
+            filtrarQuestoes();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            popularFiltros();
+            renderizarQuestoes(questoesFiltradas);
+        });
+    </script>
+</body>
+</html>
